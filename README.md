@@ -4,7 +4,7 @@ Capability Index is intended to define what a solution must be able to do in ter
 
 ## Development status
 
-This repository is in preparation for development. The descriptions and examples below describe intended scope; they do not assert that a dataset, implementation, research result, qualification process, or release exists.
+The [adoption proposal](ADOPTION.md) includes executable, synthetic examples for accept-request, satisfy-contract. The charter below describes intended coverage. Research, protected adoption, qualification and distribution remain open.
 
 ## Purpose
 

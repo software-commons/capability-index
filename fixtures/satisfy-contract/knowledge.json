@@ -1,0 +1,198 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "capability-index-fixture-satisfy-contract",
+  "edition": "0.1.0",
+  "source": "e8f17e41a1d62bf1ffca8f7793f758b27263ac5706bb4e60467b28ea422fba49",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "An offer may accept a wider input range and supply stronger effects. It may not require a permission the caller lacks.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "capability-index/satisfy-contract",
+    "edition": "0.1.0",
+    "fields": {
+      "minimum": "integer",
+      "maximum": "integer",
+      "uniqueEffect": "boolean",
+      "needsWrite": "boolean"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "satisfy-contract": {
+        "kind": "rule",
+        "explanation": "An offer may accept a wider input range and supply stronger effects. It may not require a permission the caller lacks.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "minimum": "integer",
+          "maximum": "integer",
+          "requireUnique": "boolean",
+          "canWrite": "boolean"
+        },
+        "expression": {
+          "all": [
+            {
+              "lte": [
+                {
+                  "field": "minimum"
+                },
+                {
+                  "input": "minimum"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "input": "minimum"
+                },
+                {
+                  "input": "maximum"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "input": "maximum"
+                },
+                {
+                  "field": "maximum"
+                }
+              ]
+            },
+            {
+              "any": [
+                {
+                  "not": [
+                    {
+                      "input": "requireUnique"
+                    }
+                  ]
+                },
+                {
+                  "field": "uniqueEffect"
+                }
+              ]
+            },
+            {
+              "any": [
+                {
+                  "not": [
+                    {
+                      "field": "needsWrite"
+                    }
+                  ]
+                },
+                {
+                  "input": "canWrite"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/satisfy-contract/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/satisfy-contract/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/satisfy-contract/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "minimum": {
+          "value": 1,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "maximum": {
+          "value": 100,
+          "evidence": [
+            "premise"
+          ]
+        },
+        "uniqueEffect": {
+          "value": true,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "needsWrite": {
+          "value": true,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "minimum": {
+          "value": 1,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "maximum": {
+          "value": 100,
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "uniqueEffect": {
+          "value": true,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "needsWrite": {
+          "value": true,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

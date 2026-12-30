@@ -1,0 +1,60 @@
+{
+  "policy": "SCES-1.0",
+  "policy_sha256": "14da3f31f697ab828d4a4560f060dbe511861020db54bea7bc531e20ea0855ce",
+  "repository": "software-commons/capability-index",
+  "mode": "index",
+  "predicates": {
+    "identity": {
+      "scope_dimensions": [
+        "operation",
+        "variant",
+        "profile"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "accept-request": {
+      "scope_dimensions": [
+        "operation",
+        "variant",
+        "profile",
+        "inputs",
+        "output",
+        "max-batch"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "satisfy-contract": {
+      "scope_dimensions": [
+        "operation",
+        "variant",
+        "profile",
+        "minimum",
+        "maximum",
+        "unique-effect",
+        "needs-write"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    }
+  }
+}
