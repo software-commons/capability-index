@@ -4,7 +4,7 @@ Capability Index is intended to define what a solution must be able to do in ter
 
 ## Development status
 
-The [adoption proposal](ADOPTION.md) includes executable, synthetic examples for accept-request, satisfy-contract. The charter below describes intended coverage. Research, protected adoption, qualification and distribution remain open.
+The [adoption proposal](ADOPTION.md) includes executable, synthetic examples for accept-request, satisfy-contract, identify-contract. The charter below describes intended coverage. Research, protected adoption, qualification and distribution remain open.
 
 ## Purpose
 

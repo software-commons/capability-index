@@ -55,6 +55,24 @@
         "derived"
       ],
       "targeted_review": true
+    },
+    "identify-contract": {
+      "scope_dimensions": [
+        "operation",
+        "variant",
+        "profile",
+        "revision",
+        "inputs",
+        "effect"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
     }
   }
 }

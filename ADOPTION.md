@@ -19,6 +19,7 @@ Reverse import and export. Challenge a read-only caller, a rejected record type 
 
 - [accept-request](fixtures/accept-request/knowledge.json) — Match the requested operation, input, output and authorization precondition before checking the inclusive batch limit. The conflict case disputes `maxBatch`.
 - [satisfy-contract](fixtures/satisfy-contract/knowledge.json) — An offer may accept a wider input range and supply stronger effects. It may not require a permission the caller lacks. The conflict case disputes `maximum`.
+- [identify-contract](fixtures/identify-contract/knowledge.json) — An operation can enter conformance review when a versioned contract defines its input, effect and acceptance test. A marketing label alone leaves conformance open. The conflict case disputes `revision`.
 
 The supported state models a premise inside a synthetic fixture only.
 Source is SHA-256 of the compact, sorted JSON array containing the records array

@@ -1,0 +1,189 @@
+[
+  {
+    "operation": "identify-contract",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "declaration": "contract",
+      "operation": "post-invoice",
+      "revision": 3,
+      "inputKind": "invoice",
+      "effect": "ledger-entry",
+      "acceptanceTests": 4
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "identify-contract",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "declaration": "feature-name",
+      "operation": "post-invoice",
+      "revision": 3,
+      "inputKind": "invoice",
+      "effect": "ledger-entry",
+      "acceptanceTests": 4
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "identify-contract",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "declaration": "contract",
+      "operation": "post-invoice",
+      "revision": 3,
+      "inputKind": "invoice",
+      "effect": "ledger-entry",
+      "acceptanceTests": 1
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "identify-contract",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "declaration": "contract",
+      "operation": "post-invoice",
+      "revision": 3,
+      "inputKind": "invoice",
+      "effect": "ledger-entry",
+      "acceptanceTests": 4
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "identify-contract",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "declaration": "feature-name",
+      "operation": "",
+      "revision": 0,
+      "inputKind": "",
+      "effect": "",
+      "acceptanceTests": 0
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "identify-contract",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "declaration": "contract",
+      "operation": "post-invoice",
+      "revision": 3,
+      "inputKind": "invoice",
+      "effect": "ledger-entry",
+      "acceptanceTests": 0
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "identify-contract",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "declaration": "contract",
+      "operation": "export-invoice",
+      "revision": 3,
+      "inputKind": "invoice",
+      "effect": "ledger-entry",
+      "acceptanceTests": 4
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "identify-contract",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "declaration": "contract",
+      "operation": "post-invoice",
+      "revision": 3,
+      "inputKind": "credit-note",
+      "effect": "ledger-entry",
+      "acceptanceTests": 4
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "identify-contract",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "declaration": "contract",
+      "operation": "post-invoice",
+      "revision": 3,
+      "inputKind": "statement",
+      "effect": "ledger-entry",
+      "acceptanceTests": 4
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "identify-contract",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "declaration": "contract",
+      "operation": "post-invoice",
+      "revision": 3,
+      "inputKind": "invoice",
+      "effect": "receipt",
+      "acceptanceTests": 4
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "identify-contract",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "declaration": "contract",
+      "operation": "post-invoice",
+      "revision": 2,
+      "inputKind": "invoice",
+      "effect": "ledger-entry",
+      "acceptanceTests": 4
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  }
+]
