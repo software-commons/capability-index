@@ -4,7 +4,9 @@ Capability Index is intended to define what a solution must be able to do in ter
 
 ## Development status
 
-The [adoption proposal](ADOPTION.md) includes executable, synthetic examples for accept-request, satisfy-contract, identify-contract. The charter below describes intended coverage. Research, protected adoption, qualification and distribution remain open.
+[Protected adoption](https://github.com/software-commons/capability-index/pull/2) established the [review process](ADOPTION.md) and three synthetic examples. No dataset has been selected or qualified.
+
+[Run the offline example](research/README.md) to see how a request can fail even when one condition is unknown. Compare the missing evidence with the decision. Two cases involving a blocked rule and a missing record remain open.
 
 ## Purpose
 
@@ -31,4 +33,4 @@ Keep inputs and outputs abstract. Exclude named product support and workflow nec
 
 Future work should identify authoritative primary sources for each kind of claim, inspect exact editions and relevant passages, and record provenance, scope, conditions and reuse restrictions. Claims need stable identities and revisions, explicit evidence and independent verification; preserve conflicting evidence and distinguish unknown, untested and inapplicable from negative results. Explain discovery methods, coverage, exclusions and remaining gaps without implying completeness. Publish reproducible versioned outputs with immutable references and qualification evidence only when applicable gates have been satisfied.
 
-The [index policy](https://github.com/software-commons/.github/blob/main/docs/INDEX_POLICY.md), [index repository standard](https://github.com/software-commons/.github/blob/main/docs/standards/INDEX_REPOSITORY_STANDARD.md), and [evidence standard](https://github.com/software-commons/.github/blob/main/docs/standards/EVIDENCE_STANDARD.md) govern future work. SCES adoption is required before substantive research. This charter does not claim those controls have already been implemented or passed.
+The [index policy](https://github.com/software-commons/.github/blob/main/docs/INDEX_POLICY.md), [index repository standard](https://github.com/software-commons/.github/blob/main/docs/standards/INDEX_REPOSITORY_STANDARD.md), and [evidence standard](https://github.com/software-commons/.github/blob/main/docs/standards/EVIDENCE_STANDARD.md) govern future work. Verify the protected checks against each candidate before relying on them.
