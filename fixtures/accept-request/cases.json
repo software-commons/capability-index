@@ -1,0 +1,66 @@
+[
+  {
+    "operation": "accept-request",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "operation": "import",
+      "kind": "invoice",
+      "output": "receipt",
+      "authorized": true,
+      "count": 12
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "accept-request",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "operation": "export",
+      "kind": "invoice",
+      "output": "receipt",
+      "authorized": true,
+      "count": 12
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "accept-request",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "operation": "import",
+      "kind": "invoice",
+      "output": "receipt",
+      "authorized": true,
+      "count": 50
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "accept-request",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "operation": "import",
+      "kind": "invoice",
+      "output": "receipt",
+      "authorized": true,
+      "count": 12
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  }
+]

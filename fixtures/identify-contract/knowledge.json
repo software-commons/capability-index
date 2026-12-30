@@ -1,0 +1,208 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "capability-index-fixture-identify-contract",
+  "edition": "0.1.0",
+  "source": "80aa7133a7850fea858e3c9fbfc4d61ffba9f319f6d98b1391d043989661a002",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "An operation can enter conformance review when a versioned contract defines its input, effect and acceptance test. A marketing label alone leaves conformance open.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "capability-index/identify-contract",
+    "edition": "0.1.0",
+    "fields": {
+      "operation": "string",
+      "revision": "integer",
+      "inputs": "strings",
+      "effect": "string"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "identify-contract": {
+        "kind": "rule",
+        "explanation": "An operation can enter conformance review when a versioned contract defines its input, effect and acceptance test. A marketing label alone leaves conformance open.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "declaration": "string",
+          "operation": "string",
+          "revision": "integer",
+          "inputKind": "string",
+          "effect": "string",
+          "acceptanceTests": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "declaration"
+                },
+                {
+                  "const": "contract"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "operation"
+                },
+                {
+                  "field": "operation"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "revision"
+                },
+                {
+                  "field": "revision"
+                }
+              ]
+            },
+            {
+              "contains": [
+                {
+                  "field": "inputs"
+                },
+                {
+                  "input": "inputKind"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "effect"
+                },
+                {
+                  "input": "effect"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "const": 1
+                },
+                {
+                  "input": "acceptanceTests"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/identify-contract/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/identify-contract/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/identify-contract/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "operation": {
+          "value": "post-invoice",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "revision": {
+          "value": 3,
+          "evidence": [
+            "premise"
+          ]
+        },
+        "inputs": {
+          "value": [
+            "invoice",
+            "credit-note"
+          ],
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "effect": {
+          "value": "ledger-entry",
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "operation": {
+          "value": "post-invoice",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "revision": {
+          "value": 3,
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "inputs": {
+          "value": [
+            "invoice",
+            "credit-note"
+          ],
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "effect": {
+          "value": "ledger-entry",
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

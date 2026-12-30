@@ -1,0 +1,200 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "capability-index-fixture-accept-request",
+  "edition": "0.1.0",
+  "source": "150036959295c257d2c4b42ea76b02ad4899b909dd3a352a97713561c2950bf9",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Match the requested operation, input, output and authorization precondition before checking the inclusive batch limit.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "capability-index/accept-request",
+    "edition": "0.1.0",
+    "fields": {
+      "operation": "string",
+      "inputs": "strings",
+      "output": "string",
+      "maxBatch": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "accept-request": {
+        "kind": "rule",
+        "explanation": "Match the requested operation, input, output and authorization precondition before checking the inclusive batch limit.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "operation": "string",
+          "kind": "string",
+          "output": "string",
+          "authorized": "boolean",
+          "count": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "field": "operation"
+                },
+                {
+                  "input": "operation"
+                }
+              ]
+            },
+            {
+              "contains": [
+                {
+                  "field": "inputs"
+                },
+                {
+                  "input": "kind"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "output"
+                },
+                {
+                  "input": "output"
+                }
+              ]
+            },
+            {
+              "input": "authorized"
+            },
+            {
+              "lte": [
+                {
+                  "const": 1
+                },
+                {
+                  "input": "count"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "input": "count"
+                },
+                {
+                  "field": "maxBatch"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/accept-request/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/accept-request/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/accept-request/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "operation": {
+          "value": "import",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "inputs": {
+          "value": [
+            "invoice",
+            "credit"
+          ],
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "output": {
+          "value": "receipt",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "maxBatch": {
+          "value": 50,
+          "evidence": [
+            "premise"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "operation": {
+          "value": "import",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "inputs": {
+          "value": [
+            "invoice",
+            "credit"
+          ],
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "output": {
+          "value": "receipt",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "maxBatch": {
+          "value": 50,
+          "evidence": [
+            "conflict"
+          ]
+        }
+      }
+    }
+  ]
+}

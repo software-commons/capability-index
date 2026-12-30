@@ -1,0 +1,62 @@
+[
+  {
+    "operation": "satisfy-contract",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "minimum": 5,
+      "maximum": 40,
+      "requireUnique": true,
+      "canWrite": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "satisfy-contract",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "minimum": 5,
+      "maximum": 40,
+      "requireUnique": true,
+      "canWrite": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "satisfy-contract",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "minimum": 1,
+      "maximum": 100,
+      "requireUnique": true,
+      "canWrite": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "satisfy-contract",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "minimum": 5,
+      "maximum": 40,
+      "requireUnique": true,
+      "canWrite": true
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  }
+]
