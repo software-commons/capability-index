@@ -8,6 +8,57 @@ Capability Index is intended to define what a solution must be able to do in ter
 
 [Run the offline example](research/README.md) to see how a request can fail even when one condition is unknown. Compare the missing evidence with the decision. Two cases involving a blocked rule and a missing record remain open.
 
+## Compare offers with missing or disputed evidence
+
+With Python 3.12 and the [pinned Engine 1.1.1 checkout](ADOPTION.md#records-and-replay)
+on `PYTHONPATH`, run these commands from the repository root.
+
+```sh
+python -BS -m examples.offers
+python -BS -m examples.offers --rule withdrawn
+python -BS -m examples.offers --rule conflicting --full
+```
+
+The default request asks which offers meet the entire inclusive range and
+guarantee a unique effect for a caller with write permission. To change it,
+save this example as `request.json` and run `python -BS -m examples.offers request.json`.
+
+```json
+{
+  "offers": ["premise", "conflict", "absent"],
+  "minimum": 1,
+  "maximum": 100,
+  "requireUnique": true,
+  "canWrite": true
+}
+```
+
+| Scenario | `premise` | `conflict` | `absent` |
+| --- | --- | --- | --- |
+| Default | true | null, disputed maximum | no request |
+| Change only `canWrite` to false | false | false, disputed maximum | no request |
+| Change only `maximum` to 101 | false | null, disputed maximum | no request |
+| Withdraw the rule | null, unresolved | null, unresolved | no request |
+| Dispute the rule | null, conflicting | null, conflicting | no request |
+
+The [example](examples/offers.py) checks exact IDs against the same pinned
+document the reader uses. Check `present` and `ruleEvidence` separately.
+A missing ID has no result, even with a blocked rule. The example skips that
+call and leaves the [reader precedence question](research/README.md#two-open-counterexamples)
+open. A present offer can have a withheld value (`null`). An empty `unknown`
+list on a blocked rule tells you nothing about the fields. Read the status
+and gaps even for a decisive failure. Both offers require write permission.
+
+Supply exactly those five fields in UTF-8 JSON up to 64 KiB. Select 1–16
+distinct IDs matching `[a-z][a-z0-9-]{0,63}`. Use integer bounds from
+-9,007,199,254,740,991 through 9,007,199,254,740,991 in ascending or equal
+order and JSON booleans for both flags. The default `--rule supported` uses
+the [unchanged fixture](fixtures/satisfy-contract/knowledge.json). The two
+other scenarios create separate pinned documents in memory with new rule
+evidence. Use `--full` to replay each present offer from the included document
+with its `id` and the shared `contract` arguments. All examples are synthetic.
+They grant no permission, perform no write and assess no product.
+
 ## Purpose
 
 Define what a solution must be able to do in terms that demand and supply can share. This domain merits independent stewardship because its identities, evidence, revisions, and maintenance cadence differ from those of its neighbors. A completed index should let a reader identify the relevant subject, distinguish its variants and conditions, trace its evidence, and understand where the answer is unknown.
